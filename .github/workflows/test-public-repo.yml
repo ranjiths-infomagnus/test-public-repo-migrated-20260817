@@ -1,0 +1,34 @@
+name: ranjiths-infomagnus-group/migration-tests/test-public-repo
+on:
+  push:
+  workflow_dispatch:
+concurrency:
+  group: "${{ github.ref }}"
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container:
+      image: alpine:latest
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        fetch-depth: 20
+        lfs: true
+    - run: echo "Running tests"
+    - run: exit 0
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    container:
+      image: alpine:latest
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        fetch-depth: 20
+        lfs: true
+    - run: echo "Building project"
+    - run: exit 0
